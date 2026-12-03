@@ -1,0 +1,44 @@
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #000;
+}
+
+.page {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 1280px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  font-family: Inter, sans-serif;
+  background-color: black;
+  padding: 0 200px;
+
+}
+
+@media screen and (max-width : 1113px) {
+
+  .page {
+    padding: 0 113px;
+  }
+
+}
+
+@media screen and (max-width : 880px) {
+  .page {
+    padding: 0 40px;
+  }
+
+
+}
+
+
+@media screen and (max-width: 320px) {
+  .page {
+    padding: 0 10px;
+  }
+}

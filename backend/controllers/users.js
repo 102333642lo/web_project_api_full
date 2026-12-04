@@ -49,7 +49,11 @@ const createUser = (req, res, next) => {
       email: req.body.email,
       password: hash,
     }))
-    .then((user) => res.status(201).send(user))
+    .then((user) => {
+      const userResponse = user.toObject();
+      delete userResponse.password;
+      return res.status(201).send(userResponse);
+    })
     .catch((err) => {
       if (err.name === 'ValidationError' || err.name === 'CastError') {
         return next(createError('Invalid user data', 400));

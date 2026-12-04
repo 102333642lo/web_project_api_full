@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext } from "react";
+import { useState, useContext } from "react";
 import CurrentUserContext from '../../../contexts/CurrentUserContext';
 
 export default function EditProfile() {
@@ -15,16 +15,7 @@ export default function EditProfile() {
     bio.trim().length >= 2 &&
     bio.trim().length <= 150;
 
-
   const isFormValid = isNameValid && isBioValid;
-
-  useEffect(() => {
-    setName(currentUser.name || "");
-    setBio(currentUser.about || "");
-  }, [currentUser]);
-
-
-
 
   const handleSubmit = async (event) => {
     event.preventDefault();

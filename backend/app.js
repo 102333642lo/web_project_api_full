@@ -13,7 +13,7 @@ const usersRouter = require('./routes/users');
 const cardsRouter = require('./routes/cards');
 const { createUser, login } = require('./controllers/users');
 
-const { validateSignup, validateSignin, validateAuthorization } = require('./middlewares/validation');
+const { validateSignup, validateSignin } = require('./middlewares/validation');
 
 const auth = require('./middlewares/auth');
 
@@ -35,13 +35,10 @@ app.use(expressWinston.logger({
 app.post('/signup', validateSignup, createUser);
 app.post('/signin', validateSignin, login);
 
-app.use(validateAuthorization);
 app.use(auth);
 
 app.use('/users', usersRouter);
 app.use('/cards', cardsRouter);
-
-app.use(errors());
 
 app.use(expressWinston.errorLogger({
   transports: [
@@ -51,6 +48,8 @@ app.use(expressWinston.errorLogger({
   ],
   format: winston.format.json(),
 }));
+
+app.use(errors());
 
 app.use((err, req, res, next) => {
   if (res.headersSent) {

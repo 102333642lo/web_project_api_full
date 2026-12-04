@@ -11,7 +11,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import CurrentUserContext from "../contexts/CurrentUserContext";
 import api from "../utils/api";
 import InfoTooltip from "./InfoTooltip/InfoTooltip";
-import { register, authorize, getUserInfo as getAuthUserInfo, } from "../utils/auth";
+import { register, authorize } from "../utils/auth";
 import { getToken, setToken, removeToken } from "../utils/token";
 
 

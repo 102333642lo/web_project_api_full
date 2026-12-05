@@ -14,8 +14,8 @@ const validateURL = (value, helpers) => {
 
 const validateSignup = celebrate({
   [Segments.BODY]: Joi.object().keys({
-    name: Joi.string().min(2).max(30),
-    about: Joi.string().min(2).max(30),
+    name: Joi.string().min(2).max(40),
+    about: Joi.string().min(2).max(150),
     avatar: Joi.string().custom(validateURL),
     email: Joi.string().email().required(),
     password: Joi.string().required(),
@@ -56,8 +56,8 @@ const validateAvatar = celebrate({
 
 const validateProfile = celebrate({
   [Segments.BODY]: Joi.object().keys({
-    name: Joi.string().min(2).max(30).required(),
-    about: Joi.string().min(2).max(30).required(),
+    name: Joi.string().min(2).max(40).required(),
+    about: Joi.string().min(2).max(150).required(),
   }),
 });
 
